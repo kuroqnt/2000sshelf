@@ -35,6 +35,9 @@
     </div>
   </div>
 
+  <!-- Gentle 2000s Winter Snow Overlay (never blocks clicks) -->
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+
   <!-- Main Windows XP Internet Explorer Window -->
   <div class="xp-window main-window" id="mainWindow">
     <!-- Luna Title Bar -->
@@ -73,6 +76,7 @@
         <span class="addr-favicon" aria-hidden="true">e</span>
         <input type="text" class="addr-input" value="https://2000sshelf.xyz" readonly aria-label="Address bar">
       </div>
+      <button type="button" class="xp-snow-btn" id="snowToggleBtn" title="Toggle snow">❄ Snow: On</button>
       <button type="button" class="xp-go-btn" id="luckyBtn" title="Launch a random iconic Flash game">
         <span class="go-arrow">▶</span> I'm Feeling Lucky
       </button>
@@ -81,9 +85,10 @@
     <!-- Browser Viewport -->
     <main class="portal-viewport" id="portalViewport">
       <!-- Classic 2007 Flash Portal Header -->
+      <div class="holiday-lights" id="holidayLights" aria-hidden="true"></div>
       <section class="portal-banner">
         <div class="portal-brand">
-          <div class="portal-badge">FLASH 2000–2012</div>
+          <div class="portal-badges-row"><span class="portal-badge">FLASH 2000–2012</span><span class="holiday-pill">🎄 HOLIDAY DROP</span></div>
           <h1>2000s FLASH ARCHIVE</h1>
           <p class="portal-sub"><strong id="totalCount">1,080</strong> classic Flash games · Instant Ruffle WebAssembly · Zero downloads · <strong>$0</strong></p>
         </div>

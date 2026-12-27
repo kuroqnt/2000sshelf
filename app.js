@@ -359,7 +359,83 @@
   });
 
   // Boot
+  
+  // Subtle 2000s Holiday Lights + Gentle Snowfall
+  function initHolidayVibe() {
+    const strip = $("holidayLights");
+    if (strip) {
+      const colors = ["b-red", "b-gold", "b-grn", "b-blue"];
+      const count = window.innerWidth < 720 ? 18 : 36;
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const b = document.createElement("span");
+        b.className = "h-bulb " + colors[i % colors.length];
+        frag.appendChild(b);
+      }
+      strip.innerHTML = "";
+      strip.appendChild(frag);
+    }
+
+    const canvas = $("snowCanvas");
+    const toggleBtn = $("snowToggleBtn");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let snowOn = true;
+    let rafId = null;
+    let w = 0, h = 0;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    const flakeCount = window.innerWidth < 720 ? 34 : 64;
+    const flakes = Array.from({ length: flakeCount }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 1.3 + Math.random() * 2.4,
+      vy: 0.45 + Math.random() * 0.95,
+      vx: -0.25 + Math.random() * 0.5,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.42 + Math.random() * 0.45,
+    }));
+
+    function drawSnow() {
+      if (!snowOn) return;
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.y += f.vy;
+        f.phase += 0.015;
+        f.x += f.vx + Math.sin(f.phase) * 0.35;
+        if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+        if (f.x > w + 6) f.x = -6;
+        if (f.x < -6) f.x = w + 6;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(240, 248, 255, ${f.alpha})`;
+        ctx.fill();
+      }
+      rafId = requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+
+    toggleBtn?.addEventListener("click", () => {
+      snowOn = !snowOn;
+      toggleBtn.textContent = snowOn ? "❄ Snow: On" : "❄ Snow: Off";
+      toggleBtn.classList.toggle("off", !snowOn);
+      if (snowOn) {
+        drawSnow();
+      } else {
+        if (rafId) cancelAnimationFrame(rafId);
+        ctx.clearRect(0, 0, w, h);
+      }
+    });
+  }
+
   async function init() {
+    initHolidayVibe();
     initFollowGate();
     const res = await fetch("games.json");
     allGames = await res.json();
