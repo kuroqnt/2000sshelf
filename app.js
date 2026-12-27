@@ -359,13 +359,13 @@
   });
 
   // Boot
-  
+
   // Subtle 2000s Holiday Lights + Gentle Snowfall
   function initHolidayVibe() {
     const strip = $("holidayLights");
     if (strip) {
       const colors = ["b-red", "b-gold", "b-grn", "b-blue"];
-      const count = window.innerWidth < 720 ? 18 : 36;
+      const count = window.innerWidth < 720 ? 18 : 38;
       const frag = document.createDocumentFragment();
       for (let i = 0; i < count; i++) {
         const b = document.createElement("span");
@@ -391,15 +391,15 @@
     resize();
     window.addEventListener("resize", resize);
 
-    const flakeCount = window.innerWidth < 720 ? 34 : 64;
+    const flakeCount = window.innerWidth < 720 ? 34 : 68;
     const flakes = Array.from({ length: flakeCount }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: 1.3 + Math.random() * 2.4,
-      vy: 0.45 + Math.random() * 0.95,
+      r: 1.4 + Math.random() * 2.5,
+      vy: 0.5 + Math.random() * 1.0,
       vx: -0.25 + Math.random() * 0.5,
       phase: Math.random() * Math.PI * 2,
-      alpha: 0.42 + Math.random() * 0.45,
+      alpha: 0.48 + Math.random() * 0.45,
     }));
 
     function drawSnow() {
@@ -407,14 +407,14 @@
       ctx.clearRect(0, 0, w, h);
       for (const f of flakes) {
         f.y += f.vy;
-        f.phase += 0.015;
-        f.x += f.vx + Math.sin(f.phase) * 0.35;
+        f.phase += 0.016;
+        f.x += f.vx + Math.sin(f.phase) * 0.38;
         if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
         if (f.x > w + 6) f.x = -6;
         if (f.x < -6) f.x = w + 6;
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(240, 248, 255, ${f.alpha})`;
+        ctx.fillStyle = "rgba(242, 249, 255, " + f.alpha + ")";
         ctx.fill();
       }
       rafId = requestAnimationFrame(drawSnow);
